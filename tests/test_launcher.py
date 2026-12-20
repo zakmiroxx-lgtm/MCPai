@@ -8,3 +8,4 @@ def test_launcher_keeps_window_and_does_not_open_chrome_url() -> None:
     assert "Open chrome://extensions manually in Chrome." in content
     assert "pause" in content
     assert 'if not exist ".env" copy ".env.example" ".env"' in content
+    assert "irm https://astral.sh/uv/install.ps1" in content

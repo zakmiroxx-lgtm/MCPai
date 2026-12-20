@@ -9,7 +9,7 @@
 3. В Chrome открой `chrome://extensions`, включи **Developer mode** и нажми **Load unpacked**. Выбери папку **`extension`**.
 4. Открой popup MCPai и отправь сообщение. ID extension фиксированный, копировать его не нужно.
 
-Для работы нужны Windows, latest Roblox Studio, `uv` и Mistral API key с доступом к self-hosted agents.
+Для работы нужны Windows, latest Roblox Studio и Mistral API key с доступом к self-hosted agents. `uv` и зависимости установятся автоматически.
 
 В Roblox Studio включи **Assistant → Manage MCP Servers → Enable Studio as MCP server** и открой тестовый place. Заполни `.env` из `.env.example`, особенно `MISTRAL_API_KEY`.
 

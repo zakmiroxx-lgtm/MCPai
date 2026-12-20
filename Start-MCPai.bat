@@ -2,10 +2,30 @@
 setlocal
 set "ROOT=%~dp0"
 cd /d "%ROOT%"
+set "UV="
+for /f "delims=" %%I in ('where uv 2^>nul') do set "UV=%%I"
+if not defined UV if exist "%USERPROFILE%\.local\bin\uv.exe" set "UV=%USERPROFILE%\.local\bin\uv.exe"
+if not defined UV if exist "%USERPROFILE%\.cargo\bin\uv.exe" set "UV=%USERPROFILE%\.cargo\bin\uv.exe"
+if not defined UV (
+  echo Installing uv...
+  powershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  if exist "%USERPROFILE%\.local\bin\uv.exe" set "UV=%USERPROFILE%\.local\bin\uv.exe"
+  if not defined UV if exist "%USERPROFILE%\.cargo\bin\uv.exe" set "UV=%USERPROFILE%\.cargo\bin\uv.exe"
+)
+if not defined UV (
+  echo uv installation failed. Install it from https://docs.astral.sh/uv/getting-started/installation/
+  pause
+  exit /b 1
+)
 if not exist ".env" copy ".env.example" ".env" >nul
 if not exist ".venv\Scripts\python.exe" (
   echo Installing dependencies...
-  uv sync
+  "%UV%" sync
+  if errorlevel 1 (
+    echo uv sync failed.
+    pause
+    exit /b 1
+  )
 )
 if not exist ".venv\Scripts\agents.exe" (
   echo Agent CLI not found. Run uv sync and try again.
