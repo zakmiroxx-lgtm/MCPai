@@ -1,6 +1,5 @@
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$ExtensionId
+    [string]$ExtensionId = "ebckpfkbimkdopkiiebiahdehbeaangb"
 )
 
 $manifestPath = Join-Path $PSScriptRoot "com.mcpai.bridge.json"
