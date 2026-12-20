@@ -32,13 +32,24 @@ if not exist ".venv\Scripts\agents.exe" (
   pause
   exit /b 1
 )
+findstr /r /c:"^MISTRAL_API_KEY=." ".env" >nul
+if errorlevel 1 (
+  echo MISTRAL_API_KEY is not set in .env. Open .env and paste your key, then run this batch again.
+  pause
+  exit /b 1
+)
 powershell -ExecutionPolicy Bypass -File "%ROOT%windows\Install-MCPaiBridge.ps1"
+if errorlevel 1 (
+  echo Native host registration failed.
+  pause
+  exit /b 1
+)
 echo.
 echo Open chrome://extensions manually in Chrome.
 echo Enable Developer mode and choose Load unpacked for the extension folder.
 echo Keep this window open while using MCPai.
 echo.
-.venv\Scripts\agents.exe serve .
+"%UV%" run --env-file .env agents serve .
 echo.
 echo Agent stopped. Press any key to close.
 pause

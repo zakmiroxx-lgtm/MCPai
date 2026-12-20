@@ -2,6 +2,8 @@ param(
     [string]$ExtensionId = "ebckpfkbimkdopkiiebiahdehbeaangb"
 )
 
+$ErrorActionPreference = 'Stop'
+
 $manifestPath = Join-Path $PSScriptRoot "com.mcpai.bridge.json"
 $hostPath = Join-Path $PSScriptRoot "mcpai_bridge.bat"
 $manifest = @{
@@ -21,7 +23,7 @@ $registryPaths = @(
 
 foreach ($registryPath in $registryPaths) {
     New-Item -Path $registryPath -Force | Out-Null
-    Set-ItemProperty -Path $registryPath -Name "" -Value $manifestPath
+    New-ItemProperty -Path $registryPath -Name '(default)' -Value $manifestPath -PropertyType String -Force | Out-Null
 }
 
 Write-Host "Registered MCPai native messaging host for extension $ExtensionId"
