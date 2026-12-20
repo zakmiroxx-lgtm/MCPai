@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "MCPai Roblox Studio Assistant",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5OLBP0ZU+wRv2M9YXxIwLngqDAa+OqAZnRPJR12YjHrEBdpPmp+nyIkI/Yecs9roCwYDHSLix0hr71moe0/ThAnRh45ApRc53YyR0QLCMvlbDLhsFsdAV62vuI/IVtzaOYRCRLW4tKvbKHTsX+Unm2XPgDeXjl9HlNx6/K+41mUjWtzh81kbiCp/8eTqUyEcjx0RTwtwaAIEsfSySsTzvAY/Y/5a7oqOME5mARlV7GZSqHhg974XdHROGUYG2oP22N90Q7+5wWq96XugfcCxYWxzTgka1SVrflJklQCABuSmJbBm5iGgwLvtjLtbSX2BNxSLDbHoVidQ8AqeiGQB/QIDAQAB",
+  "description": "Локальный assistant для Roblox Studio через native messaging.",
+  "permissions": ["nativeMessaging"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MCPai"
+  }
+}
