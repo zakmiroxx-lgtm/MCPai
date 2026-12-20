@@ -1,0 +1,29 @@
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$ExtensionId
+)
+
+$manifestPath = Join-Path $PSScriptRoot "com.mcpai.bridge.json"
+$hostPath = Join-Path $PSScriptRoot "mcpai_bridge.bat"
+$manifest = @{
+    name = "com.mcpai.bridge"
+    description = "MCPai local Roblox Studio bridge"
+    path = $hostPath
+    type = "stdio"
+    allowed_origins = @("chrome-extension://$ExtensionId/")
+} | ConvertTo-Json -Depth 4
+
+[System.IO.File]::WriteAllText($manifestPath, $manifest, [System.Text.UTF8Encoding]::new($false))
+
+$registryPaths = @(
+    "HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.mcpai.bridge",
+    "HKCU:\Software\Wow6432Node\Google\Chrome\NativeMessagingHosts\com.mcpai.bridge"
+)
+
+foreach ($registryPath in $registryPaths) {
+    New-Item -Path $registryPath -Force | Out-Null
+    Set-ItemProperty -Path $registryPath -Name "" -Value $manifestPath
+}
+
+Write-Host "Registered MCPai native messaging host for extension $ExtensionId"
+Write-Host "Manifest: $manifestPath"
