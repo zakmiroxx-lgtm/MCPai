@@ -12,10 +12,13 @@ function ensureNativePort() {
   nativePort = chrome.runtime.connectNative(HOST_NAME);
   nativePort.onMessage.addListener(forwardToPopup);
   nativePort.onDisconnect.addListener(() => {
+    const error = chrome.runtime.lastError;
     nativePort = null;
     forwardToPopup({
       type: "error",
-      error: "Native bridge disconnected. Reload the extension.",
+      error: error
+        ? error.message
+        : "Native bridge disconnected. Reload the extension.",
     });
   });
   return nativePort;

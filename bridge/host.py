@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import asyncio
 import sys
+from pathlib import Path
 from typing import Any
+
+from dotenv import load_dotenv
 
 from .agent_client import AgentBridge
 from .native_messaging import read_message, write_message
@@ -39,6 +42,7 @@ async def amain() -> None:
 
 
 def main() -> None:
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
     asyncio.run(amain())
 
 

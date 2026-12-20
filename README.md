@@ -33,6 +33,13 @@ node --check extension/background.js
 node --check extension/popup.js
 ```
 
+## Troubleshooting
+
+- Если popup показывает `Native bridge disconnected`, открой `%LOCALAPPDATA%\MCPai\bridge-error.log`.
+- Повтори `uv sync` и проверь, что существует `.venv\Scripts\python.exe`.
+- ID в `windows/com.mcpai.bridge.json` должен совпадать с ID на `chrome://extensions`.
+- Self-hosted agent должен быть запущен командой `uv run --env-file .env agents serve .`.
+
 ## Безопасность
 
 - Native messaging использует `stdio`; публичного URL и TCP listener нет.
